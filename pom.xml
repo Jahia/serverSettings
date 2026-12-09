@@ -50,12 +50,12 @@
     <parent>
         <groupId>org.jahia.modules</groupId>
         <artifactId>jahia-modules</artifactId>
-        <version>8.2.4.0-SNAPSHOT</version>
+        <version>8.2.3.8</version>
         <relativePath />
     </parent>
 
     <artifactId>serverSettings</artifactId>
-    <version>10.0.0-SNAPSHOT</version>
+    <version>10.1.0-SNAPSHOT</version>
     <packaging>bundle</packaging>
     <name>Jahia Server Settings</name>
     <description>Server settings</description>
@@ -72,10 +72,9 @@
         <export-package>org.jahia.modules.serversettings.forge</export-package>
         <jahia-module-type>system</jahia-module-type>
         <jahia-deploy-on-site>system</jahia-deploy-on-site>
-        <jahia-module-signature>MCwCFGyi99kCiFmWKRwUyIFw+ekMyBPAAhR6S+K+yiaUlq50YHrU3ruOFo40KQ==</jahia-module-signature>
+        <jahia-module-signature>MCwCFCyyw9t1GXvhgrzULtMBzznDdfAHAhQydSs7PFns2wAhJg2dax4m+qC4hw==</jahia-module-signature>
         <require-capability>osgi.extender;filter:="(osgi.extender=org.jahia.bundles.blueprint.extender.config)"</require-capability>
         <yarn.arguments>build:production</yarn.arguments>
-        <sonar.sources>src/javascript,src/main/resources/javascript</sonar.sources>
     </properties>
 
     <repositories>
@@ -90,6 +89,17 @@
             <id>jahia-public</id>
             <name>Jahia Public Repository</name>
             <url>https://devtools.jahia.com/nexus/content/groups/public</url>
+        </repository>
+        <repository>
+            <id>jahia-maven-central</id>
+            <name>Jahia Maven Central Repository</name>
+            <url>https://maven.jahia.com/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
         </repository>
     </repositories>
 
