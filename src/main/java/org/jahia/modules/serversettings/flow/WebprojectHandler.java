@@ -375,6 +375,10 @@ public class WebprojectHandler implements Serializable {
         params.put(ImportExportService.INCLUDE_LIVE_EXPORT, !staging);
         params.put(ImportExportService.INCLUDE_USERS, true);
         params.put(ImportExportService.INCLUDE_ROLES, true);
+        if ("true".equals(requestContext.getRequestParameters().get("binariesAsReferences"))) {
+            // ImportExportService.BINARIES_AS_REFERENCES, which the 8.2.3 API this module builds on lacks
+            params.put("binariesAsReferences", Boolean.TRUE);
+        }
         String cleanupXsl = ((ServletContext) requestContext.getExternalContext().getNativeContext())
                 .getRealPath("/WEB-INF/etc/repository/export/cleanup.xsl");
         params.put(ImportExportService.XSL_PATH, cleanupXsl);
