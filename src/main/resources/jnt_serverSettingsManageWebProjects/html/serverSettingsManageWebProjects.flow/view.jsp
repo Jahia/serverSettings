@@ -39,6 +39,10 @@
         return selectedSites;
     }
 
+    function binariesParameter() {
+        return $('#binariesAsReferences').is(':checked') ? '&binaries=reference' : '';
+    }
+
     function submitSiteForm(act, site) {
     	if (typeof site != 'undefined') {
     		$("<input type='hidden' name='sitesKey' />").attr("value", site).appendTo('#sitesForm');
@@ -77,7 +81,7 @@
                 sitebox = sitebox + "&sitebox=" + selectedSites[i];
             }
             $(this).target = "_blank";
-            window.open("${url.context}/cms/export/default/"+name+ '_export_${now}.zip?exportformat=site&live=true'+sitebox);
+            window.open("${url.context}/cms/export/default/"+name+ '_export_${now}.zip?exportformat=site&live=true'+sitebox+binariesParameter());
         });
 
         $("#exportStagingSites").click(function (){
@@ -92,7 +96,7 @@
                 sitebox = sitebox + "&sitebox=" + selectedSites[i];
             }
             $(this).target = "_blank";
-            window.open("${url.context}/cms/export/default/"+name+ '_staging_export_${now}.zip?exportformat=site&live=false'+sitebox);
+            window.open("${url.context}/cms/export/default/"+name+ '_staging_export_${now}.zip?exportformat=site&live=false'+sitebox+binariesParameter());
         });
         $("#export-path").innerText = stringShortener($("#export-path").text().trim());
         $(":file").filestyle({classButton: "btn",classIcon: "icon-folder-open"/*,buttonText:"Translation"*/});
@@ -165,6 +169,10 @@
                 <fmt:message key="label.delete"/>
             </a>
         </div>
+        <label class="checkbox" title="<fmt:message key='serverSettings.manageWebProjects.exportBinariesAsReferences.tooltip'/>">
+            <input type="checkbox" id="binariesAsReferences" name="binariesAsReferences" value="true"/>
+            <fmt:message key="serverSettings.manageWebProjects.exportBinariesAsReferences"/>
+        </label>
     </fieldset>
 
     <fieldset>

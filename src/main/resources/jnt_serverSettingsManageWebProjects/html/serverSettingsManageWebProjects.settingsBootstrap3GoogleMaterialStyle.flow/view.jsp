@@ -42,6 +42,10 @@
         return selectedSites;
     }
 
+    function binariesParameter() {
+        return $('#binariesAsReferences').is(':checked') ? '&binaries=reference' : '';
+    }
+
     function submitSiteForm(act, site) {
     	if (typeof site != 'undefined') {
     		$("<input type='hidden' name='sitesKey' />").attr("value", site).appendTo('#sitesForm');
@@ -112,7 +116,7 @@
                 sitebox = sitebox + "&sitebox=" + selectedSites[i];
             }
             $(this).target = "_blank";
-            window.open("${url.context}/cms/export/default/"+name+ '_export_${now}.zip?exportformat=site&live=true'+sitebox);
+            window.open("${url.context}/cms/export/default/"+name+ '_export_${now}.zip?exportformat=site&live=true'+sitebox+binariesParameter());
         });
 
         $("#exportStagingSites").click(function (){
@@ -130,7 +134,7 @@
                 sitebox = sitebox + "&sitebox=" + selectedSites[i];
             }
             $(this).target = "_blank";
-            window.open("${url.context}/cms/export/default/"+name+ '_staging_export_${now}.zip?exportformat=site&live=false'+sitebox);
+            window.open("${url.context}/cms/export/default/"+name+ '_staging_export_${now}.zip?exportformat=site&live=false'+sitebox+binariesParameter());
         });
         $("#export-path").text(stringShortener($("#export-path").text().trim()));
     })
@@ -216,6 +220,12 @@
             <a href="#delete" id="deleteSites" class="btn btn-danger sitesAction">
                 <fmt:message key="label.delete"/>
             </a>
+            <div class="checkbox" title="<fmt:message key='serverSettings.manageWebProjects.exportBinariesAsReferences.tooltip'/>">
+                <label>
+                    <input type="checkbox" id="binariesAsReferences" name="binariesAsReferences" value="true"/>
+                    <fmt:message key="serverSettings.manageWebProjects.exportBinariesAsReferences"/>
+                </label>
+            </div>
 
             <table id="sitesTable" class="table table-bordered table-striped">
                 <thead>
